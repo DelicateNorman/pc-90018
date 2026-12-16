@@ -1,0 +1,36 @@
+$ python3 -ISB certify.py
+nu 3060 upper 10001741309671565169/10000000000000000000 lower 100013441191814725781/100000000000000000000 initial entry 106714889460931962521/100000000000000000000
+seed upper in trillionths 31028902
+D C density_floor_e8 probability_ceil_e12 28 990 89253535 18255126
+D C density_floor_e8 probability_ceil_e12 36 1463 87850369 10817534
+D C density_floor_e8 probability_ceil_e12 46 2162 86712621 6346288
+D C density_floor_e8 probability_ceil_e12 56 3455 85884396 3807840
+D C density_floor_e8 probability_ceil_e12 66 5106 85245225 2228563
+D C density_floor_e8 probability_ceil_e12 76 8160 84796016 1290855
+D C density_floor_e8 probability_ceil_e12 84 13041 84490409 732127
+D C density_floor_e8 probability_ceil_e12 90 20841 84287706 400818
+uniform ratio ceiling in millionths 453772
+PASS
+
+$ python3 -ISB certify.py --damage   # expect exit 1
+Traceback (most recent call last):
+  File "certify.py", line 136, in <module>
+    seed(len(sys.argv)>1)
+  File "certify.py", line 80, in seed
+    require(all(S*u>0 and v<=lam*u for old,new in zip(x,y)
+  File "certify.py", line 15, in require
+    raise ArithmeticError(label)
+ArithmeticError: supersolution
+
+$ python3 -B full.py
+residual [143894.19791503404326249437872320413589477539063 +/- 5.00e-42] smooth [5.085689811796312215052806251251476348602022 +/- 5.63e-43] probability upper estimate [3.03601988071868849267558565897398025079293e-5 +/- 7.88e-47]
+
+$ python3 -B audit.py
+after 8: [0.8428770867000197555134080831280857840584512842 +/- 2.81e-47] [3.8349472547815290389113389874576859486729328e-7 +/- 3.97e-51]
+uniform ratio: [0.4524982631480078268735819257841209401670044108 +/- 2.40e-47]
+PASS
+
+$ python3 -ISB patterns.py
+8 3 [('both ends', 2330), ('bridges', 2298), ('empty middle', 16958), ('kept', 1127), ('tail', 12352)]
+9 3 [('both ends', 6442), ('bridges', 8042), ('empty middle', 41070), ('kept', 3239), ('tail', 80320)]
+4096 words: PASS
